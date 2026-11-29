@@ -49,7 +49,7 @@ PUBLIC_KEY_PATH = os.getenv("MODEL_PUBLIC_KEY_PATH", "artifacts/public.key")
 PRIVATE_KEY_PATH = os.getenv("MODEL_PRIVATE_KEY_PATH", "artifacts/private.key")
 AUTO_SIGN_MODEL = os.getenv("MODEL_AUTO_SIGN", "false").lower() == "true"
 
-# --- Database Initialization ---
+
 users_collection = None
 if MONGO_URI:
     client = MongoClient(MONGO_URI)
