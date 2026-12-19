@@ -24,12 +24,12 @@ PEPPER = _raw_pepper.encode("utf-8")
 KEY_HASH = os.getenv("API_KEY_HMAC", "").strip()
 
 
-def _hash(k: str) -> str:
+def hash(k: str) -> str:
     return hmac.new(PEPPER, k.encode("utf-8"), hashlib.sha256).hexdigest()
 
 
-async def require_key(x_api_key: str = Header(..., description="Apni API Key yahan dalein")):
-    if not KEY_HASH or not hmac.compare_digest(_hash(x_api_key), KEY_HASH):
+async def require_key(x_api_key: str = Header(...)):
+    if not KEY_HASH or not hmac.compare_digest(hash(x_api_key), KEY_HASH):
         raise HTTPException(status_code=401, detail="Invalid or bad API key")
     return True
 

@@ -1,40 +1,168 @@
 {
   "files": {
+    "artifacts/models.pkl": {
+      "provenance": {
+        "stage": "model"
+      },
+      "recorded_at": "2026-12-18T12:50:12.007072+00:00",
+      "sha256": "c42d766baf5480bf44a758bcaa0c8fb7201052a06576474b8de959d8d16f3342",
+      "size": 3674746
+    },
+    "artifacts/models/ann_bank.keras": {
+      "provenance": {
+        "stage": "ann_bank_model"
+      },
+      "recorded_at": "2026-12-18T17:21:19.970952+00:00",
+      "sha256": "a294a27d074011d6aad4492e9b4e7013387d17239feb8308598ec46191d48c98",
+      "size": 84806
+    },
+    "artifacts/models/ann_bank_bundle.joblib": {
+      "provenance": {
+        "stage": "ann_bank_bundle"
+      },
+      "recorded_at": "2026-12-18T17:21:20.701951+00:00",
+      "sha256": "cc0f28b089ba0c930d1fc4e593dcaf9b797dd3140c0e215ff07b36180f46b839",
+      "size": 2702
+    },
+    "artifacts/models/ann_salary.keras": {
+      "provenance": {
+        "stage": "ann_salary_model"
+      },
+      "recorded_at": "2026-12-18T17:17:21.768908+00:00",
+      "sha256": "ad01a590ecab08af4a604ae070cceaf989db54d333ddf9fa2a13889e545898a6",
+      "size": 142627
+    },
+    "artifacts/models/ann_salary_bundle.joblib": {
+      "provenance": {
+        "stage": "ann_salary_bundle"
+      },
+      "recorded_at": "2026-12-18T17:17:21.945907+00:00",
+      "sha256": "26ec146103bd925f04702003ea5a4445612c233df3f4d683d0f2c1efc278c6d2",
+      "size": 6185
+    },
+    "artifacts/models/ml_salary_rf.joblib": {
+      "provenance": {
+        "stage": "ml_salary_model"
+      },
+      "recorded_at": "2026-12-18T17:11:31.685357+00:00",
+      "sha256": "b7665d5fc79a708603a3bbc6315d54d7c21fe8f43fcae772921e6cc91c1fb071",
+      "size": 3674746
+    },
+    "artifacts/models/ml_tx_rf.joblib": {
+      "provenance": {
+        "stage": "ml_tx_model"
+      },
+      "recorded_at": "2026-12-18T17:11:40.226800+00:00",
+      "sha256": "7743204ed70e1f1dde3961c97d6e8fd6bb5f4c3e514346dcaebbc4b9ddcc9c32",
+      "size": 896090
+    },
+    "artifacts/models/ocr_dual_rf_bundle.joblib": {
+      "provenance": {
+        "stage": "ocr_dual_bundle"
+      },
+      "recorded_at": "2026-12-18T17:42:27.825427+00:00",
+      "sha256": "f6c1dbdd8cc35ead5eefc88501b9f6384f0c2071d409dc50bf9e2d4caafdae6b",
+      "size": 4399090
+    },
+    "artifacts/models/rnn_many_to_many.keras": {
+      "provenance": {
+        "stage": "rnn_m2m"
+      },
+      "recorded_at": "2026-12-18T17:27:18.718718+00:00",
+      "sha256": "df264b6f88edb5c7d03c8d7d5f8670892731d833897e2ee02d8dba48236379aa",
+      "size": 423697
+    },
+    "artifacts/models/rnn_many_to_many_bundle.joblib": {
+      "provenance": {
+        "stage": "rnn_m2m_bundle"
+      },
+      "recorded_at": "2026-12-18T17:27:19.993837+00:00",
+      "sha256": "c640113c5cca24b50c971aba394872cf315369fcb221014ba61e91a02a89aedc",
+      "size": 6996
+    },
+    "artifacts/models/rnn_many_to_one.keras": {
+      "provenance": {
+        "stage": "rnn_m2o"
+      },
+      "recorded_at": "2026-12-18T17:40:33.626323+00:00",
+      "sha256": "d2f68575f3b3da02721985ae192b5ece5ed8277112ea444234effc12570cd159",
+      "size": 2649459
+    },
+    "artifacts/models/rnn_many_to_one_bundle.joblib": {
+      "provenance": {
+        "stage": "rnn_m2o_bundle"
+      },
+      "recorded_at": "2026-12-18T17:40:34.038318+00:00",
+      "sha256": "a8a31a62e32241c7d198dc7c1044e7e5467259397b7044a3216b6461a4e1a967",
+      "size": 13366
+    },
+    "artifacts/models/rnn_one_to_many.keras": {
+      "provenance": {
+        "stage": "rnn_o2m"
+      },
+      "recorded_at": "2026-12-18T17:37:05.445579+00:00",
+      "sha256": "f919c2ce20c372ed6ca94bdb82900180df616374e11d30d153fce446a85881b2",
+      "size": 2719650
+    },
+    "artifacts/models/rnn_one_to_many_bundle.joblib": {
+      "provenance": {
+        "stage": "rnn_o2m_bundle"
+      },
+      "recorded_at": "2026-12-18T17:37:05.762581+00:00",
+      "sha256": "72d0ed9caf2cd9e3bc488b74e858fc3b90c2041bb5ce2c9249ed94c4fd7a314e",
+      "size": 8711
+    },
+    "artifacts/models/rnn_one_to_one.keras": {
+      "provenance": {
+        "stage": "rnn_o2o"
+      },
+      "recorded_at": "2026-12-18T17:42:18.066416+00:00",
+      "sha256": "4e007037ea236b0ab9344f88a0202f674cec2e9b3481fbe4cb755ece388506bb",
+      "size": 184726
+    },
+    "artifacts/models/rnn_one_to_one_bundle.joblib": {
+      "provenance": {
+        "stage": "rnn_o2o_bundle"
+      },
+      "recorded_at": "2026-12-18T17:42:18.416419+00:00",
+      "sha256": "72736e6544b427360ef8c4f88cd5a6978bcc1852bb5a0a088af219b2ead4ffeb",
+      "size": 4793
+    },
     "artifacts/processed/processed_test.csv": {
       "provenance": {
         "stage": "preprocessed"
       },
-      "recorded_at": "2026-11-24T01:53:42.552463+00:00",
-      "sha256": "87b0e0aa4de6e8361d15a2ab15012ef2cdf515e1e7a95e808eaa7136fc083267",
-      "size": 95196
+      "recorded_at": "2026-12-18T17:03:45.890444+00:00",
+      "sha256": "21f8bd2ec1276eb6f590dc5f000872d4a514b60166703df2849fe33c6cde0bdf",
+      "size": 2994
     },
     "artifacts/processed/processed_train.csv": {
       "provenance": {
         "stage": "preprocessed"
       },
-      "recorded_at": "2026-11-24T01:53:40.317624+00:00",
-      "sha256": "469754258693a320da1495e74eea569a7c073dbac070fe1b8a19928372f9da1d",
-      "size": 379964
+      "recorded_at": "2026-12-18T17:03:45.810452+00:00",
+      "sha256": "e77509b2c503b3acee8297f3ef1c4b0074f019ea8ba8501404e35a157e95637f",
+      "size": 11584
     },
     "artifacts/raw/raw.csv": {
       "provenance": {},
-      "recorded_at": "2026-11-24T01:53:23.935603+00:00",
-      "sha256": "1f0573aa3e3e8f5b37a753a454058a9ef9ebb981bcabeeb7ef43cdccedaecf29",
-      "size": 485702
+      "recorded_at": "2026-12-17T12:10:47.695972+00:00",
+      "sha256": "2ee3d43484aacbddb9dbe8d6577a2f15274d1b0bff94f5822aa7da8e304b4f5a",
+      "size": 11682
     },
     "artifacts/raw/test.csv": {
       "provenance": {},
-      "recorded_at": "2026-11-24T01:53:28.726958+00:00",
-      "sha256": "aed4d4d4c30dbf445448b417023e5fead5473b499e0ffee8d996013120b2db93",
-      "size": 97575
+      "recorded_at": "2026-12-17T12:10:48.016973+00:00",
+      "sha256": "30ff77a75f6e9863c65c2234b4a85a9ed99ebdac6784e023581d84692e20467d",
+      "size": 2428
     },
     "artifacts/raw/train.csv": {
       "provenance": {},
-      "recorded_at": "2026-11-24T01:53:28.204213+00:00",
-      "sha256": "974796675cc75ca2b5c80c15e1911c20d86e4393a9ea0b9a382c542d9ae6399d",
-      "size": 389476
+      "recorded_at": "2026-12-17T12:10:47.866993+00:00",
+      "sha256": "fc7d63654424f90b1994b26219544aa4e0fcb2a808a8502e32b4a31a3ae665c3",
+      "size": 9339
     }
   },
-  "generated_at": "2026-11-24T01:53:42.556470+00:00",
+  "generated_at": "2026-12-18T17:42:27.830423+00:00",
   "version": 2
 }

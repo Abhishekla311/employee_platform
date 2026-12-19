@@ -1,10 +1,110 @@
+# Data_ingestion Configuration
 data_ingestion:
-  bucket_name: "maildataqwerty"
-  bucket_file_name: "mail_data.csv"
+  database_name: "employee_dataset"
+  collection_name: "employee"
+  local_data_dir: "artifacts/data_ingestion"
   train_ratio: 0.8
+  random_state: 42
 
+# Data preprocessing & Feature Settings
 data_preprocessing:
-  target_column: "Category"
-  label_mapping:
-    spam: 1
-    ham: 0
+   target_columns: "salary"
+   feature_columns: 
+      - "clean_name"
+      - "age"
+      - "gender"
+   clean_name: "clean_name"
+   tfidf_max_features: 30
+   label_mapping: 
+      Transactions:
+        Yes: 1
+        No: 0
+        Failed: 2
+#Model training Hyperparameters
+
+model_training:
+    artifacts_dir: "artifacts/models"
+    mlflow_experoment_name: "Employee_MultiModal_MLSecOps"
+    # Model machine learning salary  regressor (Random Forest)
+    ml_salary:
+       model_name: "ml_salary.pkl"
+       preprocessor_name: "ml_salary_pre.pkl"
+       features: ["clean_name", "age", "gender"]
+       target: "salary"
+       n_estimators: 248
+       random_state: 42
+# Deep Learning Salary
+    dl_salary:
+      model_name: "dl_salary_ann.keras"
+      preprocessor_name: "dl_salary_prep.pkl"
+      target_scaler_name: "dl_salary_y_scaler.pkl"
+      features: ["clean_name", "age", "gender", "pf_number"]
+      target: "salary"
+      epochs: 200
+      batch_size: 8
+      learning_raate: 0.01
+# Model Transaction status classifier (Random Forest)
+    text_classifier:
+       model_name: "txt_status_rf.pkl"
+       features: ["gender", "age", "salary"]
+       target:  "Transactions"
+       n_estimators: 200
+       random_state: 42
+# Model Bank status classifier (Keras ANN)
+    bank_ann:
+      model_name: "bank_status_ann.keras"
+      preprocessor_name: "bank_ann_prep.pkl"
+      encoder_name: "bank_label_encoder.pkl"
+      features: ["gender", "age"]
+      target: "Bank_Status"
+      epochs: 100
+      batch_size: 8
+      validation_split: 0.2
+      early_stopping_paticence: 5
+      l2_leg: 0.01
+# Model EasyOCR 
+    ocr_pipeline:
+      txt_model_name: "ocr_txt.pkl"
+      bank_model_name: "ocr_bank.pkl"
+      txt_encoder_name: "ocr_txt_encoder.pkl"
+      bank_encoder_name: "ocr_bank_encoder.pkl"
+      features: ["gender", "age", "salary"]
+      n_estimators: 200
+      class_weight: "blanced"
+      zoom_factor: 2.5
+      ocr_languages: ["en"]
+      use_gpu: false
+# Model Encoder-Decoder Sequence Model
+    seq_m2m_rnn:
+       model_name: "seq_m2m_rnn.keras"
+       in_tokenizer_name: "m2m_in_tokenizer.pkl"
+       out_tokenizer_name: "m2m_out_tokenizer.pkl"
+       embedding_dim: 32
+       epochs: 50
+       batch_size: 16
+# Model Encoder-Decoder Sequence Model (RepeatVector)
+    seq_enc_dec:
+      model_name: "seq_enc_dec.keras"
+      in_tokenizer_name: "enc_dec_in_tokenizer.pkl"
+      out_tokenizer_name: "enc_dec_out_tokenizer.pkl"
+      latent_dim: 64
+      epochs: 50
+      batch_size: 16
+# Model Transaction ID Status Classifier (many-to_one)
+    txt_idx:
+       model_name: txt_idx_to_idx.pkl
+       id_mapping_name: "txt_id_label_encoder.pkl"
+       encoder_name: "txt_id_label_encoder.pkl"
+       feature: "Transaction_id"
+       target: "Transactions"
+       embedding_dim: 32
+       gru_units: 32
+       epochs: 100
+       batch_size: 16
+
+security_and_audit:
+    audit_log_path: "audit/audit_trail.json"
+    manifest_path: "config/manifest.json"
+    allowed_image_extensions: [".png", ".jpg", ".jpeg"]
+    max_upload_size_mb: 5
+    enable_pii_masking: true

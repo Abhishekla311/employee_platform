@@ -1,9 +1,10 @@
 import json
 import os
 import sys
+import pandas as pd
 from evidently import Report
 from evidently.presets import DataDriftPreset
-import pandas as pd
+from config.config_path import PREPROCESS_TRAIN_DATA_PATH
 
 
 def _extract_drifted_share(report_result) -> float:
@@ -16,7 +17,7 @@ def _extract_drifted_share(report_result) -> float:
 
 
 def run_drift_check(current_data_path: str):
-    ref_path = "artifacts/processed/processed_train.csv"
+    ref_path = PREPROCESS_TRAIN_DATA_PATH
     if not os.path.exists(ref_path):
         raise FileNotFoundError(f"Reference data nahi mila: {ref_path}")
     if not os.path.exists(current_data_path):
@@ -28,12 +29,15 @@ def run_drift_check(current_data_path: str):
 
     cur = pd.read_csv(current_data_path)
 
-    cols = [c for c in ["Message", "Category"] if c in ref.columns and c in cur.columns]
+    # Salary prediction ke sahi columns (clean_name ko chhodkar)
+    target_cols = ["age", "gender", "salary"]
+    cols = [c for c in target_cols if c in ref.columns and c in cur.columns]
     if not cols:
-        raise ValueError("No common columns ('Message', 'Category') found between reference and current data")
+        raise ValueError(f"No common columns ({target_cols}) found between reference and current data")
 
-    ref = ref[cols].fillna("")
-    cur = cur[cols].fillna("")
+    # Numeric aur categorical columns ko bina type bigade clean karna
+    ref = ref[cols].dropna().copy()
+    cur = cur[cols].dropna().copy()
 
     rep = Report(metrics=[DataDriftPreset()])
     res = rep.run(reference_data=ref, current_data=cur)
@@ -53,6 +57,6 @@ def run_drift_check(current_data_path: str):
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        print("Usage: python src/monitor/drift.py <path_to_current_csv>")
+        print("Usage: python -m src.drift <path_to_current_csv>")
         sys.exit(1)
     run_drift_check(sys.argv[1])

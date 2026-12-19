@@ -1,4 +1,3 @@
-"""Hash-verified data access. Any tampering -> IntegrityError, pipeline rukta hai."""
 from __future__ import annotations
 
 import hashlib
@@ -17,12 +16,8 @@ MANIFEST = pathlib.Path(os.getenv("DATA_MANIFEST", "config/manifest.json"))
 CHUNK = 1 << 20
 MANIFEST_VERSION = 2
 
-
 class IntegrityError(RuntimeError):
-    """Data file missing from manifest, or hash mismatch."""
-
-
-# ---------------------------------------------------------------- hashing
+    """Raised when file hash verification or manifest integrity check fails."""
 
 def _normalize_key(path: str | pathlib.Path) -> str:
     """Normalize path separators so Windows and Linux CI share identical keys."""
@@ -84,7 +79,7 @@ def _write_manifest(data: dict) -> None:
 
 
 def record(path: str | pathlib.Path, **provenance) -> str:
-    """Hash a file and merge its entry into the manifest. Returns the hash."""
+    
     p = pathlib.Path(path)
     if not p.exists():
         raise IntegrityError(f"{p} disk par nahi hai — record nahi kar sakte")
@@ -101,7 +96,7 @@ def record(path: str | pathlib.Path, **provenance) -> str:
 
 
 def write_manifest(paths: list[str | pathlib.Path]) -> None:
-    """Record many paths at once, preserving existing entries for others."""
+    
     data = _read_manifest()
     for path in paths:
         p = pathlib.Path(path)
@@ -164,3 +159,4 @@ if __name__ == "__main__":
     if "--verify-all" in sys.argv:
         verify_all()
         print("manifest OK")
+

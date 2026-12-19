@@ -6,7 +6,7 @@ from src.custom_exception import CustomException
 from config.config_path import *
 from src.custom_function import read_yaml
 from dotenv import load_dotenv
-import boto3
+from pymongo import MongoClient
 from sklearn.model_selection import train_test_split
 load_dotenv()
 
@@ -14,28 +14,33 @@ logger = get_logger(__name__)
 class DataIngestion:
     def __init__(self, config):
         self.config = config["data_ingestion"]
-        self.bucket_name = self.config["bucket_name"]
-        self.bucket_file_name = self.config["bucket_file_name"]
+        self.database_name = self.config["database_name"]
+        self.collection_name =  self.config["collection_name"]
+        self.mongo_uri = os.getenv("MONGO_URI")
         self.train_test_ratio = self.config["train_ratio"]
         os.makedirs(RAW_DIR, exist_ok=True)
 
-    def download_csv_from_s3(self):
+    def download_csv_from_mongodb(self):
         try:
-            client = boto3.client("s3")
+            client = MongoClient(self.mongo_uri)
+            db  = client[self.database_name]
+            collection = db[self.collection_name]
+            records = list(collection.find({}, {"_id":0}))
             file_path = os.path.join(RAW_FILE_PATH)
-            client.download_file(self.bucket_name, self.bucket_file_name, file_path)
+            df = pd.DataFrame(records)
+            df.to_csv(file_path)
             logger.info("Successfully dataset saved")
             
             # Raw file ko bhi manifest mein record kar sakte hain (optional)
             record(file_path)
         except Exception as e:
             logger.error("Error while downloading dataset")
-            raise CustomException("Failed to download data from S3", e)
+            raise CustomException("Failed to download data from mongodb", e)
 
     def split_data(self):
         try:
             logger.info("Starting the splitting process")
-            data = pd.read_csv(RAW_FILE_PATH, encoding="latin-1")
+            data = pd.read_csv(RAW_FILE_PATH, encoding="utf-8")
             train_data, test_data = train_test_split(data, test_size=1-self.train_test_ratio, random_state=42)
             
             train_data.to_csv(TRAIN_FILE_PATH, index=False)
@@ -54,7 +59,7 @@ class DataIngestion:
     def run(self):
         try:
             logger.info("Starting data ingestion process ")
-            self.download_csv_from_s3()
+            self.download_csv_from_mongodb()
             logger.info("Data download completed successfully")
             self.split_data()
             logger.info("Data split successfully")

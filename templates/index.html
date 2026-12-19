@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>{{ title }}</h1>
+            <p style="color: var(--text-muted);">Multi-Model Inference Engine (ML &bull; ANN &bull; RNN &bull; EasyOCR)</p>
+            <div class="badges">
+                {% for pattern in lld_patterns %}
+                <span class="badge">{{ pattern }}</span>
+                {% endfor %}
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('ml-tab', this)">1. ML Models (RF)</button>
+            <button class="tab-btn" onclick="openTab('ann-tab', this)">2. ANN Models (Keras)</button>
+            <button class="tab-btn" onclick="openTab('rnn-tab', this)">3. RNN Sequences (4 Models)</button>
+            <button class="tab-btn" onclick="openTab('ocr-tab', this)">4. EasyOCR Vision</button>
+        </div>
+
+        <!-- TAB 1: ML MODELS -->
+        <div id="ml-tab" class="tab-content active">
+            <!-- ML Salary -->
+            <div class="card">
+                <h2>ML Salary Regressor</h2>
+                <p class="subtitle">RandomForestRegressor (Name + Gender + Age)</p>
+                <form onsubmit="submitJSON(event, '/predict/ml/salary', 'res-ml-sal')">
+                    <div class="form-group">
+                        <label>Employee Name</label>
+                        <input type="text" name="clean_name" placeholder="e.g., Shruti Yadav" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select name="gender">
+                            <option value="Female">Female</option>
+                            <option value="Male">Male</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" name="age" min="18" max="100" value="35" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Predict ML Salary</button>
+                </form>
+                <div id="res-ml-sal" class="result-box"></div>
+            </div>
+
+            <!-- ML Transaction -->
+            <div class="card">
+                <h2>ML Transaction Status</h2>
+                <p class="subtitle">RandomForestClassifier (Gender + Age + Salary)</p>
+                <form onsubmit="submitJSON(event, '/predict/ml/transaction', 'res-ml-tx')">
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select name="gender">
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" name="age" min="18" max="100" value="42" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Salary (₹)</label>
+                        <input type="number" name="salary" min="0" value="125000" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Check Transaction Status</button>
+                </form>
+                <div id="res-ml-tx" class="result-box"></div>
+            </div>
+        </div>
+
+        <!-- TAB 2: ANN MODELS -->
+        <div id="ann-tab" class="tab-content">
+            <!-- ANN Salary -->
+            <div class="card">
+                <h2>ANN Salary Regressor</h2>
+                <p class="subtitle">Keras Deep Neural Net + SHA-256 PF Masking</p>
+                <form onsubmit="submitJSON(event, '/predict/ann/salary', 'res-ann-sal')">
+                    <div class="form-group">
+                        <label>Employee Name</label>
+                        <input type="text" name="clean_name" placeholder="e.g., Gaurav Amishra" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select name="gender">
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" name="age" min="18" max="100" value="30" required>
+                    </div>
+                    <div class="form-group">
+                        <label>PF Number (Auto-Hashed)</label>
+                        <input type="text" name="pf_number" placeholder="e.g., 101809816108" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Predict ANN Salary</button>
+                </form>
+                <div id="res-ann-sal" class="result-box"></div>
+            </div>
+
+            <!-- ANN Bank Status -->
+            <div class="card">
+                <h2>ANN Bank Status Classifier</h2>
+                <p class="subtitle">Regularized Keras Softmax Classifier</p>
+                <form onsubmit="submitJSON(event, '/predict/ann/bank-status', 'res-ann-bank')">
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select name="gender">
+                            <option value="Female">Female</option>
+                            <option value="Male">Male</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" name="age" min="18" max="100" value="38" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Predict Bank Status</button>
+                </form>
+                <div id="res-ann-bank" class="result-box"></div>
+            </div>
+        </div>
+
+        <!-- TAB 3: RNN MODELS -->
+        <div id="rnn-tab" class="tab-content">
+            <!-- Many-to-Many -->
+            <div class="card">
+                <h2>Many-to-Many Hybrid RNN</h2>
+                <p class="subtitle">SimpleRNN + GRU + BiLSTM Sequence Translator</p>
+                <form onsubmit="submitJSON(event, '/predict/rnn/many-to-many', 'res-rnn-m2m')">
+                    <div class="form-group">
+                        <label>Input Sentence (7 words)</label>
+                        <input type="text" name="text" value="name Nidhi Gupta transactions Yes salary 117200" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Generate Sequence</button>
+                </form>
+                <div id="res-rnn-m2m" class="result-box"></div>
+            </div>
+
+            <!-- One-to-Many -->
+            <div class="card">
+                <h2>One-to-Many Profile RNN</h2>
+                <p class="subtitle">RepeatVector + GRU + BiLSTM (ID &rarr; Profile)</p>
+                <form onsubmit="submitGet(event, '/predict/rnn/one-to-many/', 'o2m_id', 'res-rnn-o2m')">
+                    <div class="form-group">
+                        <label>Transaction ID</label>
+                        <input type="text" id="o2m_id" placeholder="e.g., 6759726" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Fetch Profile Sequence</button>
+                </form>
+                <div id="res-rnn-o2m" class="result-box"></div>
+            </div>
+
+            <!-- Many-to-One -->
+            <div class="card">
+                <h2>Many-to-One ID Finder RNN</h2>
+                <p class="subtitle">GRU + BiLSTM (Details &rarr; Transaction ID)</p>
+                <form onsubmit="submitJSON(event, '/predict/rnn/many-to-one', 'res-rnn-m2o')">
+                    <div class="form-group">
+                        <label>Employee Details String</label>
+                        <input type="text" name="text" value="Amit Gupta Male 49 171700 Yes PUNJAB_BANK" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Find Transaction ID</button>
+                </form>
+                <div id="res-rnn-m2o" class="result-box"></div>
+            </div>
+
+            <!-- One-to-One -->
+            <div class="card">
+                <h2>One-to-One Status RNN</h2>
+                <p class="subtitle">Embedding + GRU (ID &rarr; Yes/No/Failed)</p>
+                <form onsubmit="submitGet(event, '/predict/rnn/one-to-one/', 'o2o_id', 'res-rnn-o2o')">
+                    <div class="form-group">
+                        <label>Transaction ID</label>
+                        <input type="text" id="o2o_id" placeholder="e.g., 6759726" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Check ID Status</button>
+                </form>
+                <div id="res-rnn-o2o" class="result-box"></div>
+            </div>
+        </div>
+
+        <!-- TAB 4: EASYOCR SCREENSHOT -->
+        <div id="ocr-tab" class="tab-content">
+            <div class="card">
+                <h2>EasyOCR + Dual Balanced RF</h2>
+                <p class="subtitle">Upload Employee Pay/Profile Screenshot (Max 5MB)</p>
+                <form onsubmit="submitFile(event, '/predict/ocr/screenshot', 'res-ocr')">
+                    <div class="form-group">
+                        <label>Select Screenshot Image (PNG / JPG)</label>
+                        <input type="file" id="ocr-file" accept="image/*" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Extract &amp; Predict</button>
+                </form>
+                <div id="res-ocr" class="result-box"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabId, btn) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        function renderResult(boxId, data) {
+            const box = document.getElementById(boxId);
+            box.style.display = 'block';
+            box.className = 'result-box ' + (data.status === 'success' ? 'success' : 'fallback');
+
+            let html = '';
+            for (const [key, val] of Object.entries(data)) {
+                if (key === 'latency_ms' || key === 'model_used') continue;
+                const displayVal = typeof val === 'object' && val !== null ? JSON.stringify(val) : val;
+                html += `<div><strong>${key.replace('_', ' ').toUpperCase()}:</strong> ${displayVal}</div>`;
+            }
+            html += `<div class="result-meta">Model: ${data.model_used || 'N/A'} &bull; Latency: ${data.latency_ms || 0} ms</div>`;
+            box.innerHTML = html;
+        }
+
+        async function submitJSON(e, url, boxId) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const payload = {};
+            formData.forEach((v, k) => {
+                payload[k] = (k === 'age' || k === 'salary') ? Number(v) : v;
+            });
+
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            renderResult(boxId, await res.json());
+        }
+
+        async function submitGet(e, baseUrl, inputId, boxId) {
+            e.preventDefault();
+            const idVal = encodeURIComponent(document.getElementById(inputId).value.trim());
+            const res = await fetch(baseUrl + idVal);
+            renderResult(boxId, await res.json());
+        }
+
+        async function submitFile(e, url, boxId) {
+            e.preventDefault();
+            const fileInput = document.getElementById('ocr-file');
+            const formData = new FormData();
+            formData.append('file', fileInput.files[0]);
+
+            const res = await fetch(url, { method: 'POST', body: formData });
+            renderResult(boxId, await res.json());
+        }
+    </script>
+</body>
+</html>
